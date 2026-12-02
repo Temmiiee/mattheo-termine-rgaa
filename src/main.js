@@ -1,3 +1,17 @@
+const demoSwitch = document.querySelector('.demo-switch');
+const announcement = document.querySelector('#annonce');
+const demoChoices = { before: '« Bouton »', after: '« Rechercher, bouton »' };
+
+function updateDemo() {
+  const selected = demoSwitch.querySelector('input:checked');
+  announcement.textContent = demoChoices[selected.value];
+}
+
+demoSwitch.addEventListener('change', updateDemo);
+window.addEventListener('pageshow', updateDemo);
+updateDemo();
+demoSwitch.hidden = false;
+
 const form = document.querySelector('#contact-form');
 const status = document.querySelector('#form-status');
 const alert = document.querySelector('#form-alert');
@@ -94,7 +108,9 @@ function openLinkedTicket() {
 openLinkedTicket();
 window.addEventListener('hashchange', openLinkedTicket);
 
-document.querySelector('.journey a[href="#ticket-recherche"]').addEventListener('click', (event) => {
+document.querySelector('.demo-link').addEventListener('click', (event) => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  document.getElementById('ticket-recherche').parentElement.open = true;
+  const summary = document.getElementById('ticket-recherche');
+  summary.parentElement.open = true;
+  if (location.hash === '#ticket-recherche') summary.focus();
 });

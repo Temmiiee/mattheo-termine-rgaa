@@ -1,4 +1,6 @@
-# Audit RGAA 4.1.2 du site de Matthéo Termine
+# Audit RGAA 4.1.2 du 18 novembre 2026
+
+Ce rapport est conservé comme historique. Ses résultats s’appliquent à la version du site évaluée à cette date.
 
 Audit du 18 novembre 2026 sur le build local servi par l’émulateur Cloudflare Pages et sur le site publié pour les essais d’envoi. La grille couvre les 106 critères de la [méthode RGAA 4.1.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/). Résultat : **100 % de conformité**, soit 51 critères respectés sur 51 applicables et 55 critères sans objet.
 

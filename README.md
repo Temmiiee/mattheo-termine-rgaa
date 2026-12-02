@@ -1,25 +1,26 @@
-# Matthéo Termine · Pré-audit d’accessibilité RGAA
+# Matthéo Termine · Accessibilité web et pré-audit RGAA
 
-Site vitrine statique en français. Le HTML est disponible dès le chargement. Vite compile les feuilles de style et le script du formulaire.
+Code source du [site professionnel de Matthéo Termine](https://mattheo-termine.fr/). Le pré-audit associe la vérification manuelle des critères RGAA applicables, des tests de parcours au clavier et au lecteur d’écran, et une analyse des difficultés d’interface et d’usage. Le site présente des exemples fictifs de tickets de correction et permet de demander un devis.
 
 ## Développement
 
-Prérequis : Node.js 22.12 ou version ultérieure.
+Prérequis : Node.js 22.12 ou version ultérieure et npm.
 
 ```sh
 npm ci
 npm run dev
 npm run build
+npm run preview
 ```
 
-Le dossier `out/` est généré à chaque compilation. `npm run preview` permet de vérifier le rendu du build. Pour vérifier aussi les routes sans extension, les redirections et les en-têtes de Cloudflare Pages, servir `out/` avec `wrangler pages dev out`.
+Vite compile les sept pages et regroupe le CSS et le JavaScript dans `out/`. Les composants de navigation partagés se trouvent dans `src/header.html` et `src/footer.html`. Le script de l’accueil gère la comparaison des restitutions du lecteur d’écran, l’ouverture des tickets depuis un lien et la validation du formulaire de devis.
 
-## Production
+## Déploiement sur Cloudflare Pages
 
-Dans le projet Cloudflare Pages associé à `mattheo-termine.fr`, utiliser `npm run build` comme commande de compilation et `out` comme dossier de sortie. Si la racine Git contient le dossier `MattheoTermine`, sélectionner celui-ci comme répertoire racine dans Cloudflare Pages.
+Utiliser la racine du dépôt comme répertoire de travail, `npm run build` comme commande de compilation et `out` comme répertoire de sortie. La configuration des redirections, des en-têtes HTTP et de l’indexation se trouve dans `public/`. Les routes publiques des pages HTML s’écrivent sans extension.
 
-Les fichiers `public/_headers` et `public/_redirects` sont copiés dans le build. Les URLs publiques des pages HTML s’écrivent sans extension. Le sitemap et les URLs canoniques utilisent le domaine de production.
+Le formulaire utilise Formspree. L’envoi natif reste disponible avec JavaScript désactivé. Les pages et feuilles de style sont servies par Cloudflare Pages. La [politique de confidentialité](https://mattheo-termine.fr/confidentialite) décrit la transmission des demandes et leur traitement.
 
-Après publication, vérifier les réponses HTTPS, les en-têtes, la redirection de `/exemples`, la page 404 et la réception d’une demande de test via Formspree.
+## État de l’accessibilité
 
-L’offre utilise des devis sur périmètre. Les tickets affichés sont des exemples fictifs. Les tests automatiques d’accessibilité complètent les vérifications manuelles au clavier et avec des technologies d’assistance.
+Le [rapport du 18 novembre 2026](AUDIT-RGAA.md) documente la version auditée à cette date. L’état de la version en ligne et le moyen de signaler une difficulté figurent sur la [page d’accessibilité du site](https://mattheo-termine.fr/accessibilite).
